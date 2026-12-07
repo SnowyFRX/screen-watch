@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小徽标底（「★ 主模板」等）：主色的浅底，深浅模式各自取 primary_light -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/primary_light" />
+    <corners android:radius="100dp" />
+</shape>

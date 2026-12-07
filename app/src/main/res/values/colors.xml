@@ -1,0 +1,45 @@
+<resources>
+    <!-- ==================== 浅色主题 ==================== -->
+    <!-- 背景：极浅的冷灰，比纯白更耐看，也让白色卡片能"浮"起来 -->
+    <color name="bg_color">#F4F6F9</color>
+    <color name="card_bg">#FFFFFF</color>
+    <!-- 卡片用 1dp 描边代替阴影，画面更干净 -->
+    <color name="card_stroke">#ECEFF4</color>
+
+    <!-- 文字：不用纯黑，用深灰，长时间看更舒服 -->
+    <color name="text_primary">#14171C</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_tertiary">#A2A9B4</color>
+
+    <!-- 主色：克制的蓝，只用在关键动作与开关上 -->
+    <color name="primary">#2F6BED</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_light">#E9F0FE</color>
+    <color name="divider">#EEF1F5</color>
+    <!-- 破坏性操作（删除）：只用在文字上，不做大面积色块 -->
+    <color name="danger">#D93025</color>
+    <!-- 状态小标签（已允许 / 未允许 等）：文字色 + 同色系浅底 -->
+    <color name="success">#188038</color>
+    <color name="success_light">#E6F4EA</color>
+    <color name="warning">#B06000</color>
+    <color name="warning_light">#FEF3E0</color>
+
+    <!-- 组件专用 -->
+    <color name="chip_bg">#EDF2FB</color>
+    <color name="preview_bg">#F7F8FA</color>
+    <!-- 音调按钮（选择模板图 / 选择提示音）的容器与文字色 -->
+    <color name="tonal_bg">#E9F0FE</color>
+    <color name="tonal_text">#1B3A6B</color>
+
+    <!-- ==================== 悬浮窗的三档状态色 ==================== -->
+    <!-- 覆盖层刻意不跟随系统深浅色：固定「浅色半透明底 + 深色字」，
+         像 iOS 控制中心那样在任何壁纸上都清楚，也不会变成一条难看的黑条
+         （深色底还导致变色时分数看不见）。底色前两位是 alpha（F2 ≈ 95%）。
+         远低于阈值 = 中性灰 / 接近阈值（阈值-0.15 内）= 琥珀 / 已命中 = 绿。 -->
+    <color name="float_bg_idle">#F2F3F7F8</color>
+    <color name="float_text_idle">#2B3038</color>
+    <color name="float_bg_near">#F2FFF3E0</color>
+    <color name="float_text_near">#7A4E00</color>
+    <color name="float_bg_hit">#F2E4F7EA</color>
+    <color name="float_text_hit">#0C5C2C</color>
+</resources>

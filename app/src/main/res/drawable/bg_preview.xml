@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 模板预览的占位底色：圆角半径与 ShapeAppearance.Material3.Corner.Large(16dp) 对齐，
+     否则 ShapeableImageView 的 background 不会被形状裁剪，方角会露在圆角图片外 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/preview_bg" />
+    <corners android:radius="16dp" />
+</shape>

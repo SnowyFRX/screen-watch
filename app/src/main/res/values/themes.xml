@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 浅色主题基座；values-night 里有同名的深色覆盖 -->
+    <style name="Base.Theme.ScreenWatch" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 让 Material3 组件跟着应用主色走，而不是默认的紫色 -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+        <!-- 音调按钮(MaterialButton TonalButton)用的是 secondaryContainer，
+             不覆盖就会是默认的淡紫，与蓝色主题不搭 -->
+        <item name="colorSecondaryContainer">@color/tonal_bg</item>
+        <item name="colorOnSecondaryContainer">@color/tonal_text</item>
+
+        <!-- 窗口底色与系统栏：内容用 fitsSystemWindows 让出状态栏高度 -->
+        <item name="android:windowBackground">@color/bg_color</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <style name="Theme.ScreenWatch" parent="Base.Theme.ScreenWatch" />
+</resources>

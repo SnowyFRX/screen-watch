@@ -1,0 +1,34 @@
+<resources>
+    <!-- ==================== 深色主题 ==================== -->
+    <color name="bg_color">#0F1115</color>
+    <color name="card_bg">#181B21</color>
+    <color name="card_stroke">#242830</color>
+
+    <color name="text_primary">#ECEFF4</color>
+    <color name="text_secondary">#9BA3AE</color>
+    <color name="text_tertiary">#6E7681</color>
+
+    <color name="primary">#8AB4FF</color>
+    <color name="on_primary">#0B1220</color>
+    <color name="primary_light">#1E2A44</color>
+    <color name="divider">#242830</color>
+    <color name="danger">#F28B82</color>
+    <color name="success">#81C995</color>
+    <color name="success_light">#1E3328</color>
+    <color name="warning">#FDD663</color>
+    <color name="warning_light">#3A3122</color>
+
+    <color name="chip_bg">#1E2430</color>
+    <color name="preview_bg">#12151A</color>
+    <color name="tonal_bg">#23304C</color>
+    <color name="tonal_text">#D6E2FF</color>
+
+    <!-- 悬浮窗三档状态色：与浅色主题刻意写成同一组值 ——
+         覆盖层不跟随系统深浅色，深色底在壁纸上像一条难看的黑条，变色时分数也会看不见。 -->
+    <color name="float_bg_idle">#F2F3F7F8</color>
+    <color name="float_text_idle">#2B3038</color>
+    <color name="float_bg_near">#F2FFF3E0</color>
+    <color name="float_text_near">#7A4E00</color>
+    <color name="float_bg_hit">#F2E4F7EA</color>
+    <color name="float_text_hit">#0C5C2C</color>
+</resources>
