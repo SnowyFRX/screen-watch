@@ -1,8 +1,11 @@
 name: ci
 
 # 最轻量子集：只跑 JVM 单元测试（app/src/test 下的 JUnit，不需要模拟器）。
-# 运行器（ubuntu-latest）已自带 Android SDK；这里不再用 android-actions/setup-android
-# （其 v3 对新版 sdkmanager 会执行 `sdkmanager tools` 而报 "Failed to find package 'tools'"）。
+# 说明：
+#  1) ubuntu-latest 运行器自带 Android SDK，这里不再用 android-actions/setup-android
+#     （其 v3 对新版 sdkmanager 会执行 `sdkmanager tools` 而报 "Failed to find package 'tools'"）。
+#  2) settings.gradle.kts 里的 foojay 插件只用于本机按需自动下载 JDK；CI 已由
+#     setup-java 提供 JDK 21，故在 CI 工作副本里去掉该行，避免额外依赖 Gradle 插件门户。
 
 on:
   push:
@@ -34,7 +37,12 @@ jobs:
           SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;37.0.0" || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-37" "platforms;android-37.0" \
+            "build-tools;37.0.0" "build-tools;36.0.0" || true
+          "$SDKMANAGER" --list 2>/dev/null | grep -E "platforms;android-3[6-9]" | head -20 || true
+
+      - name: 去掉仅用于本机 JDK 自动下载的 foojay 插件（CI 已由 setup-java 提供 JDK 21）
+        run: sed -i '/foojay-resolver-convention/d' settings.gradle.kts
 
       - name: JVM 单元测试
         run: |
