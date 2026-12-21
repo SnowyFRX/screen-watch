@@ -1,6 +1,8 @@
 name: ci
 
 # 最轻量子集：只跑 JVM 单元测试（app/src/test 下的 JUnit，不需要模拟器）。
+# 运行器（ubuntu-latest）已自带 Android SDK；这里不再用 android-actions/setup-android
+# （其 v3 对新版 sdkmanager 会执行 `sdkmanager tools` 而报 "Failed to find package 'tools'"）。
 
 on:
   push:
@@ -14,6 +16,9 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
 
@@ -22,7 +27,14 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - uses: android-actions/setup-android@v3
+      # 尽量补齐 compileSdk 所需的平台与 build-tools；装不上也不阻断，交给 AGP 自行处理。
+      - name: 准备 Android SDK 组件
+        continue-on-error: true
+        run: |
+          SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;37.0.0" || true
 
       - name: JVM 单元测试
         run: |
