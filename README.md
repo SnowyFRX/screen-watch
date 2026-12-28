@@ -1,4 +1,4 @@
- (ScreenWatch)
+# 冰糖望风 (ScreenWatch)
 
 基于 Android `MediaProjection` + **OpenCV 4.12** 图像匹配 + **Google ML Kit 中文 OCR** 的本地屏幕监控与提醒应用（当前版本：`v2.1.4`）。
 
@@ -25,20 +25,25 @@
 
 ```text
 app/src/main/java/com/example/screenwatch/
-├── MainActivity.kt          # 主界面、模板管理、权限引导与参数配置
-├── ScreenCaptureService.kt  # 前台录屏服务、悬浮窗交互与匹配调度
-├── ImageMatcher.kt          # OpenCV 模板匹配核心算法
-├── MultiMatcher.kt          # 多模板 / 图像与 OCR 联合匹配封装
-├── OcrMatcher.kt            # ML Kit 离线中文文字识别匹配
-├── FrameConverter.kt        # ImageReader 帧数据转换
-├── PeakScan.kt              # 峰值扫描与候选区域提取
-├── HitGate.kt               # 连续命中防抖与冷却门控
-├── HitLog.kt                # 命中证据与日志持久化
-├── TemplateStore.kt         # 监控模板存储管理
-├── RegionPickerView.kt      # 悬浮区域框选视图
-├── RegionHintView.kt        # 监控区域边框提示视图
-├── DeviceTuner.kt           # 设备性能与采集参数调优
-└── Diagnostics.kt           # 诊断信息导出
+├── MainActivity.kt              # 主界面、模板管理、权限引导与参数配置
+├── ScreenCaptureService.kt      # 前台录屏服务、帧采集管线与悬浮控制条编排
+├── AlertAudioController.kt      # 提醒音预加载、多设备路由、节拍器与震动控制
+├── HitEvidenceRecorder.kt       # 命中留证裁图与后台落盘生命周期管理
+├── HitMarkOverlayController.kt  # 区域框选层、识别范围提示框与命中四角标覆盖层
+├── OverlayDialogsController.kt  # 悬浮控制中心、模式/阈值/提醒音/状态/日志弹窗
+├── OverlayUiKit.kt              # 悬浮窗卡片、胶囊按钮、窗口参数与插值工具
+├── ImageMatcher.kt              # OpenCV 模板匹配核心算法
+├── MultiMatcher.kt              # 多模板 / 图像与 OCR 联合匹配封装
+├── OcrMatcher.kt                # ML Kit 离线中文文字识别匹配
+├── FrameConverter.kt            # ImageReader 帧数据转换
+├── PeakScan.kt                  # 峰值扫描与候选区域提取
+├── HitGate.kt                   # 连续命中防抖与冷却门控
+├── HitLog.kt                    # 命中证据与日志持久化
+├── TemplateStore.kt             # 监控模板存储管理
+├── RegionPickerView.kt          # 悬浮区域框选视图
+├── RegionHintView.kt            # 监控区域边框提示视图
+├── DeviceTuner.kt               # 设备性能与采集参数调优
+└── Diagnostics.kt               # 诊断信息导出
 ```
 
 ---
