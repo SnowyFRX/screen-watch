@@ -1,4 +1,4 @@
-# 冰糖望风 (ScreenWatch)
+ (ScreenWatch)
 
 基于 Android `MediaProjection` + **OpenCV 4.12** 图像匹配 + **Google ML Kit 中文 OCR** 的本地屏幕监控与提醒应用（当前版本：`v2.1.4`）。
 
